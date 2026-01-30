@@ -1,0 +1,8 @@
+id: scylla_left
+name: Scylla Left
+type: shield
+url: https://zmk.dev
+requires: []
+features:
+  - keys
+siblings: [ scylla_right ]

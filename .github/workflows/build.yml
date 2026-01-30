@@ -1,0 +1,26 @@
+name: Build ZMK firmware
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        uses: zmkfirmware/zmk-build-action@v1
+        with:
+          board: promicro_nrf52840
+          shield: ${{ matrix.shield }}
+          config: config
+          # IMPORTANT: to let ZMK see our custom shields in this repo
+          extra-modules: ${{ github.workspace }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shield: [ "scylla_left", "scylla_right" ]
